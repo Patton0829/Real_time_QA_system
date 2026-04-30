@@ -1,0 +1,30 @@
+version: "3.9"
+services:
+  tianyancha_db_test:
+    image: ccr.ccs.tencentyun.com/hsw_ai/mysql:8.2.0
+    container_name: tianyancha_db_prod_test
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MYSQL_DATABASE=tianyancha_test
+      - TZ=Asia/Shanghai
+    networks:
+      backend:
+        ipv4_address: 192.168.189.8
+    restart: always
+    volumes:
+      - /mnt/tianyancha_test_application_pool/mysql/data_test:/var/lib/mysql
+      - /etc/localtime:/etc/localtime
+    ports:
+      - 3309:3306
+
+networks:
+  frontend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.188.0/24
+  backend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.189.0/24
